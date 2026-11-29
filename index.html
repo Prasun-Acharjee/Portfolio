@@ -121,7 +121,22 @@ nav ul a{text-decoration:none;color:var(--ink2);transition:color 150ms ease}
 @keyframes drawbox{from{clip-path:inset(0 100% 100% 0)}to{clip-path:inset(-30px -30px -30px -30px)}}
 .wire i{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--paper);border:2px solid var(--c)}
 .wire i:nth-child(1){left:-5px;top:-5px}.wire i:nth-child(2){right:-5px;top:-5px}.wire i:nth-child(3){left:-5px;bottom:-5px}.wire i:nth-child(4){right:-5px;bottom:-5px}
-.wire em{position:absolute;left:-2px;top:-26px;font:italic 15px/1 Newsreader,serif;color:var(--c);white-space:nowrap;background:var(--paper);padding:3px 6px 4px}
+.wire em{position:absolute;left:-1.5px;top:-21px;font:600 11px/1 "Bricolage Grotesque",sans-serif;font-style:normal;font-variation-settings:"wdth" 75;letter-spacing:.04em;text-transform:uppercase;color:#fff;white-space:nowrap;background:var(--c);padding:4px 6px;border-radius:3px 3px 3px 0}
+.wire em b{font-weight:600;opacity:.72}
+/* blueprint dots and the "generating interface" loader, opening only */
+.blueprint{position:absolute;inset:0;pointer-events:none;z-index:29;opacity:0;transition:opacity .6s ease;
+  background-image:radial-gradient(circle,var(--ink) 1px,transparent 1.4px);background-size:24px 24px;
+  -webkit-mask-image:radial-gradient(ellipse 80% 70% at 40% 45%,#000 40%,transparent 100%);mask-image:radial-gradient(ellipse 80% 70% at 40% 45%,#000 40%,transparent 100%)}
+.blueprint.on{opacity:.16}
+.gen{position:fixed;left:50%;top:50%;z-index:62;width:min(300px,78vw);transform:translate(-50%,-50%) scale(.96);opacity:0;pointer-events:none;
+  transition:opacity .35s ease,transform .5s var(--ease-out);background:var(--paper);padding:16px;border-radius:6px;box-shadow:0 0 0 1px var(--grid),0 18px 40px -18px rgba(0,0,0,.35)}
+.gen.on{opacity:1;transform:translate(-50%,-50%)}
+.gen .px{display:grid;grid-template-columns:repeat(16,1fr);gap:3px}
+.gen .px i{aspect-ratio:1;background:var(--grid);border-radius:1px;transition:background-color .12s linear}
+.gen .px i.f{background:var(--ink)}
+.gen .px i.h{background:var(--route)}
+.gen .row{display:flex;justify-content:space-between;margin-top:12px;padding-bottom:6px;border-bottom:1px solid var(--ink);font:600 11px/1 "Bricolage Grotesque",sans-serif;font-variation-settings:"wdth" 75;letter-spacing:.14em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+.gen .st{margin-top:7px;font-size:12px;color:var(--ink2);font-variation-settings:"wdth" 75;letter-spacing:.04em}
 #cursors{position:fixed;inset:0;pointer-events:none;z-index:60}
 .cur{position:absolute;left:0;top:0;will-change:transform;transition:opacity 300ms ease}
 .cur svg{width:20px;height:20px;display:block}
@@ -891,7 +906,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   }
 
   // one agent marks one element: box draws in sync with the cursor drag, then the element settles in
-  function mark(el,ai,label,host,quick){
+  function mark(el,ai,label,host,quick,hold){
     const idx=ai%6, c=curs[idx], col=AGENTS[idx].c;
     pending++;
     c.chain=c.chain.then(async()=>{
@@ -904,18 +919,45 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       const D=quick?Math.round(Math.min(820,Math.max(480,(r.width+r.height)*.55))):Math.round(Math.min(700,Math.max(420,(r.width+r.height)*.45)));
       const w=document.createElement('div'); w.className='wire drawing';
       w.style.cssText=`left:${r.left-hr.left}px;top:${r.top-hr.top}px;width:${r.width}px;height:${r.height}px;--c:${col};--d:${D}ms`;
-      w.innerHTML=`<i></i><i></i><i></i><i></i><em>${label}</em><span>${Math.round(r.width)} × ${Math.round(r.height)}</span>`;
+      w.innerHTML=`<i></i><i></i><i></i><i></i><em style="color:${col.startsWith('var')?'var(--paper)':'#fff'}"><b>${AGENTS[idx].n} ·</b> ${label}</em><span>${Math.round(r.width)} × ${Math.round(r.height)}</span>`;
       host.appendChild(w);
       await tween(c,left+r.width,top+Math.min(r.height,H()*.8),D);
-      el.classList.add('on'); if(quick) updCount();
       pending--; c.busy=false; c.idleT=performance.now()+250;
+      if(hold){held.push(w);return;}
+      el.classList.add('on'); if(quick) updCount();
       setTimeout(()=>{w.classList.add('out');setTimeout(()=>w.remove(),420);},500);
     });
     return c.chain;
   }
 
-  /* ---------- 1. opening survey ---------- */
-  let introDone=false;
+  /* ---------- 1. opening survey: wireframe, generate, render ---------- */
+  let introDone=false; const held=[];
+  const bp=document.createElement('div'); bp.className='blueprint'; hero.appendChild(bp);
+  const gen=document.createElement('div'); gen.className='gen'; gen.setAttribute('aria-hidden','true');
+  gen.innerHTML=`<div class="px">${'<i></i>'.repeat(96)}</div><div class="row"><span>Generating interface</span><span class="pc">000%</span></div><div class="st">Reading wireframes</div>`;
+  document.body.appendChild(gen);
+  function dropWires(){held.splice(0).forEach((w,i)=>setTimeout(()=>{w.classList.add('out');setTimeout(()=>w.remove(),420);},i*40));}
+  function generate(){
+    return new Promise(res=>{
+      const cells=[...gen.querySelectorAll('i')], pc=gen.querySelector('.pc'), st=gen.querySelector('.st');
+      const order=cells.map((c,i)=>[i,(i%16)/16+Math.floor(i/16)*.02+Math.random()*.35]).sort((a,b)=>a[1]-b[1]).map(a=>cells[a[0]]);
+      const steps=['Reading wireframes','Placing components','Drawing the route','Rendering interface'];
+      gen.classList.add('on'); dropWires();
+      const t0=performance.now(), D=1500; let n=0;
+      (function step(t){
+        if(introDone){gen.classList.remove('on');res();return;}
+        const p=Math.min(1,(t-t0)/D), e=1-Math.pow(1-p,2.2), k=Math.round(e*order.length);
+        while(n<k){const c=order[n++];c.classList.add('h');setTimeout(()=>{c.classList.remove('h');c.classList.add('f');},90);}
+        pc.textContent=String(Math.round(e*100)).padStart(3,'0')+'%';
+        st.textContent=steps[Math.min(steps.length-1,Math.floor(e*steps.length))];
+        if(p<1) requestAnimationFrame(step); else setTimeout(()=>{gen.classList.remove('on');res();},260);
+      })(t0);
+    });
+  }
+  function reveal(){
+    bp.classList.remove('on');
+    [...document.querySelectorAll('[data-survey]')].forEach((e,i)=>setTimeout(()=>e.classList.add('on'),i*70));
+  }
   function drawRoute(){
     return new Promise(res=>{
       const c=curs[2]; follow=c; c.busy=true; const t0=performance.now(), D=1700;
@@ -950,17 +992,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     if(introDone) return; introDone=true;
     rcat.setAttribute('opacity','1'); if(!rcat.getAttribute('transform')) placeCat(.9,-1);
     document.querySelectorAll('[data-survey],.pin,#youcard').forEach(e=>e.classList.add('on'));
+    bp.classList.remove('on'); gen.classList.remove('on'); dropWires();
     routePath.style.strokeDashoffset='0';
     setTimeout(()=>root.classList.remove('intro'),400);
   }
   async function intro(){
+    bp.classList.add('on');
     await wait(250);
     const els=[...document.querySelectorAll('[data-survey]')];
-    const mapEl=els.find(e=>e.dataset.survey==='Route');
-    const jobs=els.filter(e=>e!==mapEl).map((e,i)=>wait(i*90).then(()=>mark(e,+e.dataset.agent,e.dataset.survey,fx)));
-    mapEl.classList.add('on');
-    await wait(500);
-    await Promise.all([...jobs,drawRoute()]);
+    // every agent wireframes its part of the page at once; nothing renders yet
+    await Promise.all(els.map((e,i)=>wait(i*90).then(()=>mark(e,+e.dataset.agent,e.dataset.survey,fx,false,true))));
+    if(introDone) return;
+    await wait(350);
+    await generate();
+    if(introDone) return;
+    reveal();
+    await wait(300);
+    await drawRoute();
     if(introDone) return;
     document.getElementById('pin4').classList.add('on');
     document.getElementById('youcard').classList.add('on');
@@ -1034,7 +1082,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{if(touring){userTookOver=true;stopTour('user');}}));
 
   requestAnimationFrame(frame);
-  setTimeout(()=>{if(!introDone){endIntro();if(!userTookOver)startTour();}},7000); // safety net
+  setTimeout(()=>{if(!introDone){endIntro();if(!userTookOver)startTour();}},11000); // safety net
   (document.fonts?document.fonts.ready:Promise.resolve()).then(intro);
 })();
 </script>
