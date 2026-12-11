@@ -769,10 +769,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
   /* ---------- festive pages: show the link around each festival ---------- */
   (function(){
-    const FEST=[{href:'diwali/',dates:['2026-11-08','2027-10-29','2028-10-17']}];
+    const FEST=[
+      {href:'diwali/',label:'Diwali',dates:['2026-11-08','2027-10-29','2028-10-17'],before:14,after:5,
+        icon:'<path d="M8 1.5 C10.5 4.5 11 6.5 11 8 A3 3 0 0 1 5 8 C5 6.5 5.5 4.5 8 1.5Z" fill="#F28C28"/><path d="M2 11 H14 C13 14 11 15 8 15 C5 15 3 14 2 11Z" fill="#8a3519"/>'},
+      {href:'christmas/',label:'Christmas',dates:['2026-12-25','2027-12-25','2028-12-25'],before:14,after:7,
+        icon:'<path d="M8 2.5 L12.5 9 H10.5 L14 13.5 H2 L5.5 9 H3.5Z" fill="#2E7D4F"/><rect x="7" y="13.5" width="2" height="2" fill="#8a5a33"/><circle cx="8" cy="2" r="1.6" fill="#E8B23A"/>'}
+    ];
     const t=new Date(); t.setHours(0,0,0,0);
     for(const f of FEST) for(const d of f.dates){ const [y,m,dd]=d.split('-').map(Number), day=new Date(y,m-1,dd), diff=(day-t)/864e5;
-      if(diff<=14 && diff>=-5){ const a=document.getElementById('festive'); if(a) a.hidden=false; } }
+      if(diff<=f.before && diff>=-f.after){ const a=document.getElementById('festive'); if(a){ a.href=f.href; a.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true">'+f.icon+'</svg>'+f.label; a.hidden=false; } } }
   })();
 
   /* ---------- theme toggle ---------- */
