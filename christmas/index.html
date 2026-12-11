@@ -4,208 +4,197 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Merry Christmas from Prasun</title>
-<meta name="description" content="A Christmas greeting from Prasun, Cheeto and Teeto. Plant a tree, make a wish, grow a snowflake.">
-<meta name="theme-color" content="#0B1430">
+<meta name="description" content="A snow globe of home from Prasun, Cheeto and Teeto. Turn it, shake it, then send one to someone with their name on the base.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Merry Christmas from Prasun">
-<meta property="og:description" content="Plant a lit-up tree on the map, make a wish on a shooting star and let it snow with Cheeto and Teeto.">
+<meta property="og:description" content="A snow globe of home with Cheeto and Teeto inside. Give it a shake, then send one with someone's name on it.">
 <meta property="og:image" content="https://prasun-portfolio-gamma.vercel.app/christmas/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script>(function(){var d=document.documentElement,t,q=location.search;try{t=localStorage.getItem("theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";if(/[?&]og\b/.test(q)){t=/[?&]og=dark/.test(q)?"dark":"light";d.classList.add("og")}d.dataset.theme=t;d.classList.add("js")})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Newsreader:ital,opsz,wght@1,6..72,400..600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --night:#0B1430; --night2:#14204A; --gold:#FFD36B; --holly:#D6264F; --pine:#0F3B2E; --ice:#A8DCFF;
-  --glow:#F2F6FF; --glow2:#BCC8E0;
+  --paper:#ECEFE8;--paper2:#E3E8DF;--sheet:#F7F9F4;--ink:#16294A;--ink2:#46546B;--ink3:#5F6B7E;
+  --route:#C0185C;--contour:#A88C5A;--park:#3F7A3B;--grid:#D3D9CF;
+  --plate:#16294A;--plateText:#E8C277;
   --ease-out:cubic-bezier(.23,1,.32,1);
   --gut:clamp(20px,5vw,72px);
+  color-scheme:light;
+}
+[data-theme=dark]{
+  --paper:#0F1A2B;--paper2:#132036;--sheet:#16233A;--ink:#E6ECF5;--ink2:#A9B6C9;--ink3:#8E9BB0;
+  --route:#FF4F8B;--contour:#8C7A55;--park:#6DAF68;--grid:#22324D;
+  --plate:#070E1A;--plateText:#E8C277;
   color-scheme:dark;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--night);-webkit-text-size-adjust:100%}
-body{color:var(--glow);font:17px/1.6 "Bricolage Grotesque",system-ui,sans-serif;overflow-x:hidden;background:var(--night)}
-::selection{background:var(--holly);color:#fff}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{color:var(--ink);font:17px/1.6 "Bricolage Grotesque",system-ui,sans-serif;overflow-x:hidden;
+  background:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:64px 64px;background-position:-1px -1px}
+::selection{background:var(--route);color:#fff}
 a{color:inherit;text-underline-offset:.2em}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
-
-#scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
-.layer{position:relative;z-index:2;pointer-events:none}
-.layer a,.layer button,.layer canvas{pointer-events:auto}
+:focus-visible{outline:2px solid var(--route);outline-offset:3px;border-radius:4px}
 
 /* top bar */
-.top{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px var(--gut) 28px;pointer-events:none;background:linear-gradient(180deg,rgba(6,11,30,.85),rgba(6,11,30,0))}
-.top a{pointer-events:auto;text-decoration:none;font-weight:700;font-size:15px;display:flex;align-items:center;gap:10px;color:var(--glow);flex:none}
-.top a svg{width:16px;height:16px}
-.count{font-size:14px;line-height:1.35;color:var(--glow2);font-variant-numeric:tabular-nums;text-align:right}
-.count span{white-space:nowrap}
-@media(max-width:560px){.count{font-size:12.5px;max-width:24ch}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px var(--gut)}
+.brand{font-weight:800;text-decoration:none;font-size:15px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.brand svg{width:16px;height:16px}
+.theme-btn{position:relative;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--grid);background:var(--sheet);color:var(--ink);cursor:pointer;flex:none;transition:border-color 150ms ease,transform 160ms var(--ease-out)}
+.theme-btn:active{transform:scale(.94)}
+.theme-btn svg{position:absolute;left:9px;top:9px;width:18px;height:18px;transition:opacity 200ms ease,transform 300ms var(--ease-out)}
+.theme-btn .moon,[data-theme=dark] .theme-btn .sun{opacity:0;transform:rotate(-60deg) scale(.8)}
+[data-theme=dark] .theme-btn .moon{opacity:1;transform:none}
+@media (hover:hover) and (pointer:fine){.theme-btn:hover{border-color:var(--route)}}
 
 /* hero */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:96px var(--gut) clamp(28px,7vh,72px)}
-.hero::before{content:"";position:absolute;left:0;right:0;bottom:0;height:62svh;background:linear-gradient(180deg,rgba(6,11,30,0),rgba(6,11,30,.8) 70%);pointer-events:none;z-index:-1}
-.greet{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(64px,13vw,190px);line-height:.95;letter-spacing:-.025em;color:var(--glow);
-  text-shadow:0 0 28px rgba(255,211,107,.38),0 0 2px rgba(255,211,107,.6)}
-.greet span{display:inline-block;opacity:0;filter:blur(6px);transform:translateY(8px)}
-.lit .greet span{opacity:1;filter:none;transform:none;transition:opacity 700ms var(--ease-out),filter 700ms var(--ease-out),transform 900ms var(--ease-out)}
-.lit .greet span+span{transition-delay:180ms}
-.gloss{font-family:Newsreader,serif;font-style:italic;font-size:clamp(22px,2.4vw,32px);color:var(--gold);margin-top:6px}
-.when{color:var(--glow2);margin-top:14px;max-width:44ch}
-.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px;align-items:center}
-.btn{font:600 15px/1 "Bricolage Grotesque",sans-serif;border:1.5px solid rgba(242,246,255,.45);background:rgba(11,20,48,.55);color:var(--glow);
-  padding:13px 18px;border-radius:999px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
-  transition:transform 160ms var(--ease-out),background-color 200ms ease,border-color 200ms ease,color 200ms ease}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:clamp(16px,4vw,64px);
+  padding:clamp(8px,3vh,40px) var(--gut) clamp(40px,8vh,96px);min-height:calc(100svh - 74px)}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+.kicker b{color:var(--route)}
+.greet{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(56px,8.4vw,128px);line-height:.95;letter-spacing:-.025em;margin-top:14px;overflow-wrap:anywhere}
+.greet .to{display:block;color:var(--route)}
+.greet .to[hidden]{display:none}
+.gloss{font-family:Newsreader,serif;font-style:italic;font-size:clamp(21px,2vw,28px);color:var(--ink2);margin-top:12px}
+.when{margin-top:18px;max-width:40ch;color:var(--ink2)}
+.when strong{color:var(--ink);font-weight:700}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;align-items:center}
+.btn{font:600 15px/1 "Bricolage Grotesque",sans-serif;border:1.5px solid var(--grid);background:var(--sheet);color:var(--ink);
+  padding:13px 18px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+  transition:transform 160ms var(--ease-out),border-color 150ms ease}
 .btn:active{transform:scale(.97)}
-.btn.warm{background:var(--holly);border-color:var(--holly);color:#fff}
-@media (hover:hover) and (pointer:fine){.btn:hover{border-color:var(--gold)}.btn.warm:hover{background:var(--glow);border-color:var(--glow);color:var(--night)}}
-.hint{font-size:14px;color:var(--glow2)}
+.btn.main{background:var(--route);border-color:var(--route);color:#fff}
+.btn svg{width:17px;height:17px}
+.btn[hidden]{display:none}
+@media (hover:hover) and (pointer:fine){.btn:hover{border-color:var(--route)}}
+.hint{font-size:14px;color:var(--ink3);margin-top:14px}
 
-/* a note that floats over the map */
-.note{min-height:90svh;display:flex;align-items:center;padding:0 var(--gut);background:linear-gradient(90deg,rgba(6,11,30,.92) 0,rgba(6,11,30,.72) 34%,rgba(6,11,30,0) 62%)}
-@media(max-width:860px){.note{background:linear-gradient(180deg,rgba(6,11,30,0) 0,rgba(6,11,30,.85) 22%,rgba(6,11,30,.85) 78%,rgba(6,11,30,0) 100%)}}
-.note .card{max-width:30rem}
-.note h2,.flake h2,.roof h2{font-weight:800;font-size:clamp(34px,4.6vw,58px);line-height:1;letter-spacing:-.03em;text-wrap:balance}
-.note p{color:var(--glow2);margin-top:14px;font-size:18px}
-.roof h2,.roof p,.note h2,.note p{text-shadow:0 2px 14px rgba(6,11,30,.95),0 0 4px rgba(6,11,30,.8)}
-.flake,.close{pointer-events:auto}
+.globe{position:relative;margin:0;display:flex;flex-direction:column;align-items:center}
+#globe{display:block;width:100%;max-width:600px;aspect-ratio:9/10.4;touch-action:pan-y;cursor:grab;border-radius:24px}
+#globe:active{cursor:grabbing}
+.legend{width:100%;max-width:520px;margin-top:6px;border:1.5px solid var(--grid);background:var(--sheet);border-radius:10px;padding:12px 16px;font-size:13.5px;color:var(--ink2)}
+.legend h2{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);font-weight:700;margin-bottom:6px}
+.legend ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px}
+.legend li{display:flex;align-items:center;gap:9px;line-height:1.35}
+.legend svg{width:22px;height:16px;flex:none}
+.legend .scale{margin-top:8px;font-family:Newsreader,serif;font-style:italic;font-size:14px;color:var(--ink3)}
 
-/* snowflakes: grown on a pine-green card */
-.flake{background:var(--pine);padding:clamp(72px,10vw,128px) var(--gut);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:center;
-  box-shadow:0 -40px 80px rgba(11,20,48,.9),0 40px 80px rgba(11,20,48,.9)}
-@media(max-width:860px){.flake{grid-template-columns:1fr}}
-.flake p{color:#CFE3D6;margin-top:14px;max-width:40ch;font-size:18px}
-.flake .tools{margin-top:24px}
-.flake .btn{background:transparent;border-color:rgba(242,246,255,.55)}
-#flake{width:100%;max-width:620px;aspect-ratio:1;justify-self:center;display:block;cursor:pointer}
+/* send one */
+.send{padding:clamp(48px,9vh,110px) var(--gut);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;border-top:1.5px solid var(--grid);background:var(--paper)}
+.send h2,.close h2{font-family:Newsreader,serif;font-style:italic;font-weight:500;font-size:clamp(36px,4.6vw,64px);line-height:1;letter-spacing:-.02em}
+.send p.lede{color:var(--ink2);margin-top:14px;max-width:42ch}
+.field{margin-top:24px;display:flex;flex-direction:column;gap:8px;max-width:420px}
+.field label{font-size:14px;font-weight:700}
+.field input{font:500 18px/1.2 "Bricolage Grotesque",sans-serif;color:var(--ink);background:var(--sheet);border:1.5px solid var(--grid);border-radius:12px;padding:14px 16px;width:100%}
+.field input:focus{outline:none;border-color:var(--route)}
+.out{margin-top:16px;font-size:14px;color:var(--ink3);overflow-wrap:anywhere;max-width:520px}
+.out code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--ink2)}
+.status{min-height:1.6em;margin-top:8px;font-size:14px;color:var(--park);font-weight:600}
+.plate{justify-self:center;width:min(100%,460px);aspect-ratio:2.2/1;border-radius:46% 46% 18px 18px / 26% 26% 18px 18px;
+  background:linear-gradient(180deg,#33466A 0%,var(--plate) 24%,var(--plate) 100%);
+  box-shadow:0 22px 40px -22px rgba(10,20,40,.6),inset 0 2px 0 rgba(255,255,255,.12);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:28px 24px 22px;text-align:center;color:var(--plateText)}
+.plate .l1{font-weight:700;letter-spacing:.16em;font-size:clamp(15px,2vw,21px);line-height:1.25;overflow-wrap:anywhere;text-shadow:0 1px 0 rgba(0,0,0,.5)}
+.plate .l2{font-weight:600;letter-spacing:.2em;font-size:clamp(10px,1.2vw,12.5px);opacity:.85}
+.plate .cap{font-family:Newsreader,serif;font-style:italic;font-size:13px;opacity:.6;margin-top:4px}
 
-/* rooftop */
-.roof{min-height:120svh;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(72px,12vh,140px) var(--gut) 0}
-.roof h2{max-width:14ch}
-.roof p{color:var(--glow2);margin-top:14px;max-width:38ch;font-size:18px}
-.skyline{display:block;margin-top:40px;margin-left:calc(-1 * var(--gut));width:calc(100% + 2 * var(--gut));height:clamp(220px,26vw,330px)}
-.skyline .tail{transform-box:fill-box;transform-origin:0% 100%;animation:swish 2.6s ease-in-out infinite}
-.skyline .tail.t2{animation-duration:3.1s;animation-delay:.6s}
-.skyline .head{transform-box:fill-box;transform-origin:50% 90%;animation:look 7s ease-in-out infinite}
-.skyline .head.h2{animation-delay:2.2s}
-@keyframes swish{0%,100%{transform:rotate(0)}50%{transform:rotate(14deg)}}
-@keyframes look{0%,60%,100%{transform:rotate(0)}70%,85%{transform:rotate(-9deg)}}
-
-/* close */
-.close{background:#08102A;padding:clamp(72px,10vw,120px) var(--gut) 56px;position:relative;z-index:2}
-.close h2{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(48px,7vw,96px);line-height:1;letter-spacing:-.02em;color:var(--glow)}
-.close p{color:var(--glow2);margin-top:12px;max-width:44ch;font-size:18px}
+.close{padding:clamp(56px,10vh,120px) var(--gut) 40px;max-width:900px}
+.close p{margin-top:16px;color:var(--ink2);max-width:46ch;font-size:19px}
 .close .tools{margin-top:28px}
-.close a.btn{text-decoration:none}
-.foot{margin-top:56px;font-size:14px;color:#8B93AD}
+footer{padding:28px var(--gut) 40px;font-size:13px;color:var(--ink3)}
 
-.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,12px);z-index:6;background:var(--glow);color:var(--night);font-weight:600;font-size:14px;
-  padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity 200ms ease,transform 300ms var(--ease-out)}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-
-/* social card mode, used to render og.png */
-.og .layer > *:not(.hero),.og .top .count,.og .tools,.og .hint,.og .when{display:none!important}
-.og .hero{min-height:100vh;justify-content:center}
-
-@media (prefers-reduced-motion:reduce){
-  .greet span{opacity:1!important;filter:none!important;transform:none!important}
-  .skyline .tail,.skyline .head{animation:none}
+@media (max-width:860px){
+  .hero{grid-template-columns:minmax(0,1fr);min-height:0;gap:8px}
+  .send{grid-template-columns:minmax(0,1fr)}
 }
+@media (max-width:480px){.legend ul{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.btn,.theme-btn,.theme-btn svg{transition:none}}
+
+/* social preview card, rendered once and saved as og.png */
+.og body{width:1200px;height:630px;overflow:hidden;background-size:60px 60px}
+.og .top,.og .tools,.og .hint,.og .legend,.og .send,.og .close,.og footer{display:none}
+.og .hero{width:1200px;height:630px;min-height:0;padding:0 40px 0 84px;grid-template-columns:600px 476px;gap:0}
+.og .greet{font-size:118px}
+.og .gloss{font-size:34px}
+.og .when{font-size:22px;margin-top:26px}
+.og #globe{width:476px;max-width:none}
 </style>
 </head>
 <body>
-<canvas id="scene" aria-hidden="true"></canvas>
-
 <header class="top">
-  <a href="../"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="#D6264F" stroke-width="3"/></svg>Prasun Acharjee</a>
-  <span class="count" id="count" aria-live="polite"></span>
+  <a class="brand" href="../"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="#C0185C" stroke-width="3"/></svg>Prasun Acharjee</a>
+  <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to dark mode">
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+  </button>
 </header>
 
-<main class="layer">
-  <section class="hero" id="hero">
-    <h1 class="greet"><span>Merry</span> <span>Christmas</span></h1>
-    <p class="gloss">from Prasun, Cheeto and Teeto</p>
-    <p class="when" id="when">Christmas falls on Friday, 25 December 2026.</p>
-    <div class="tools">
-      <button class="btn warm" id="plantBtn" type="button">Plant a tree</button>
-      <button class="btn" id="wishBtn" type="button">Make a wish</button>
-      <span class="hint">Or tap the map to plant one, and the sky to make a wish.</span>
+<main>
+  <section class="hero">
+    <div class="copy">
+      <p class="kicker" id="kicker">A snow globe of home <b>·</b> Christmas 2026</p>
+      <h1 class="greet"><span>Merry Christmas</span><span class="to" id="toLine" hidden></span></h1>
+      <p class="gloss">from Prasun, Cheeto and Teeto</p>
+      <p class="when" id="when">Christmas falls on Friday, 25 December.</p>
+      <div class="tools">
+        <button class="btn main" id="shakeBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/></svg>Shake it</button>
+        <button class="btn" id="motionBtn" type="button" hidden>Shake with my phone</button>
+        <a class="btn" href="#send">Send one to someone</a>
+      </div>
+      <p class="hint" id="hint">Drag the globe to turn it. Flick it hard to stir up the snow.</p>
     </div>
+
+    <figure class="globe">
+      <canvas id="globe" tabindex="0" role="img" aria-label="A snow globe holding a small terraced hill, with a red path winding up to a cottage, a Christmas tree and two cats, Cheeto and Teeto, in Santa hats. Use the arrow keys to turn it and Space to shake it."></canvas>
+      <figcaption class="legend">
+        <h2>Key</h2>
+        <ul>
+          <li><svg viewBox="0 0 22 16" aria-hidden="true"><path d="M1 12 C6 12 7 4 12 4 S17 9 21 8" fill="none" stroke="var(--route)" stroke-width="2.6" stroke-linecap="round"/></svg>The long way home</li>
+          <li><svg viewBox="0 0 22 16" aria-hidden="true"><path d="M5 8 L11 3 L17 8 V14 H5Z" fill="#B23A3A"/><path d="M4 8.5 L11 2.5 L18 8.5" fill="none" stroke="var(--sheet)" stroke-width="1.8"/><rect x="9.5" y="9.5" width="3" height="3" fill="#FFD36B"/></svg>Home, lights on</li>
+          <li><svg viewBox="0 0 22 16" aria-hidden="true"><path d="M11 1.5 L16 8 H14 L18 13.5 H4 L8 8 H6Z" fill="#2E7D4F"/><circle cx="11" cy="1.6" r="1.4" fill="#E8B23A"/></svg>The tree</li>
+          <li><svg viewBox="0 0 22 16" aria-hidden="true"><path d="M4 15 C3 9 5 6 8 6 C11 6 13 9 12 15Z" fill="#F4EEE4" stroke="var(--ink3)" stroke-width=".6"/><path d="M11 15 C10 9 12 6 15 6 C18 6 20 9 19 15Z" fill="#D9792B"/><path d="M5 5 L8 1 L11 5Z M12 5 L15 1 L18 5Z" fill="#D6264F"/></svg>Cheeto and Teeto</li>
+          <li><svg viewBox="0 0 22 16" aria-hidden="true"><path d="M1 13 C6 9 9 12 13 8 S19 6 21 5" fill="none" stroke="var(--contour)" stroke-width="1.3"/><path d="M1 15.5 C6 12 10 14.5 14 11 S19 9 21 8.5" fill="none" stroke="var(--contour)" stroke-width="1.3"/></svg>Contours, every 40 m</li>
+          <li><svg viewBox="0 0 22 16" aria-hidden="true"><circle cx="5" cy="5" r="1.8" fill="var(--ink3)"/><circle cx="12" cy="10" r="1.5" fill="var(--ink3)"/><circle cx="17" cy="4" r="1.2" fill="var(--ink3)"/><circle cx="8" cy="13" r="1.1" fill="var(--ink3)"/></svg>Snow, falling or settled</li>
+        </ul>
+        <p class="scale">Not to scale. Some liberties taken with the weather.</p>
+      </figcaption>
+    </figure>
   </section>
 
-  <section class="note" id="route">
-    <div class="card">
-      <h2>Plant one for someone</h2>
-      <p>Tap anywhere on the map to plant a little tree and string it with lights. Plant one for each person you're missing this Christmas.</p>
-    </div>
-  </section>
-
-  <section class="flake" id="flakeSec">
+  <section class="send" id="send">
     <div>
-      <h2>Grow a snowflake</h2>
-      <p>They say no two snowflakes are ever alike. These aren't either: every one grows fresh from six arms and never repeats.</p>
-      <div class="tools"><button class="btn" id="flakeBtn" type="button">Grow another snowflake</button></div>
+      <h2 id="sendTitle">Send one to someone</h2>
+      <p class="lede">Type a name and it goes on the base of the globe. They get a link to their own globe to turn and shake.</p>
+      <div class="field">
+        <label for="toInput">Their name</label>
+        <input id="toInput" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Mum, Riya, the whole flat">
+      </div>
+      <div class="tools">
+        <button class="btn main" id="shareBtn" type="button">Share the link</button>
+        <button class="btn" id="copyBtn" type="button">Copy link</button>
+      </div>
+      <p class="out">Link: <code id="linkOut"></code></p>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
     </div>
-    <canvas id="flake" role="img" aria-label="A snowflake drawing itself in white on a deep green card"></canvas>
+    <div class="plate" role="img" aria-label="Preview of the engraving on the globe's base">
+      <span class="l1" id="plate1">MERRY CHRISTMAS</span>
+      <span class="l2">FROM PRASUN, CHEETO AND TEETO</span>
+      <span class="cap">engraved on the base</span>
+    </div>
   </section>
 
-  <section class="roof" id="roof">
-    <div>
-      <h2>Up on the roof with Cheeto and Teeto</h2>
-      <p>Lights along the ledge and snow over the city. It never snows at home, so it does here. The cats are mostly here to catch it.</p>
-      <div class="tools"><button class="btn warm" id="snowBtn" type="button">Let it snow</button></div>
-    </div>
-    <svg class="skyline" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <defs><linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2650"/><stop offset="1" stop-color="#08102A"/></linearGradient></defs>
-      <path d="M0 150 H70 V110 H130 V150 H210 V90 H250 V70 H262 V90 H300 V150 H380 V120 H470 V150 H540 V100 H600 V150 H700 V80 H760 V150 H840 V125 H930 V150 H1010 V95 H1060 V150 H1200 V300 H0Z" fill="#121B40"/>
-      <g fill="#E6EEFA" opacity=".85"><rect x="70" y="107" width="60" height="4" rx="2"/><rect x="210" y="87" width="40" height="4" rx="2"/><rect x="250" y="67" width="12" height="4" rx="2"/><rect x="380" y="117" width="90" height="4" rx="2"/><rect x="540" y="97" width="60" height="4" rx="2"/><rect x="700" y="77" width="60" height="4" rx="2"/><rect x="840" y="122" width="90" height="4" rx="2"/><rect x="1010" y="92" width="50" height="4" rx="2"/></g>
-      <g fill="#FFD9A0" opacity=".8"><rect x="86" y="124" width="6" height="8"/><rect x="226" y="104" width="6" height="8"/><rect x="556" y="116" width="6" height="8"/><rect x="718" y="96" width="6" height="8"/><rect x="1024" y="110" width="6" height="8"/><rect x="400" y="134" width="6" height="8"/></g>
-      <path d="M0 210 H1200 V300 H0Z" fill="url(#wall)"/>
-      <rect x="0" y="200" width="1200" height="14" fill="#243060"/>
-      <rect x="0" y="197" width="1200" height="5" rx="2.5" fill="#E6EEFA"/>
-      <!-- water tank with a star on the aerial -->
-      <g transform="translate(150 132)"><rect width="70" height="56" rx="4" fill="#1B2650"/><rect x="0" y="-3" width="70" height="6" rx="3" fill="#E6EEFA"/><rect x="8" y="56" width="6" height="24" fill="#1B2650"/><rect x="56" y="56" width="6" height="24" fill="#1B2650"/></g>
-      <path d="M1040 200 V120 M1020 130 H1060 M1026 146 H1054" stroke="#2C376E" stroke-width="3"/>
-      <circle cx="1040" cy="110" r="18" fill="#FFD36B" opacity=".18"/>
-      <path d="M1040 100 L1043 107 L1050 107.5 L1044.5 112 L1046.5 119 L1040 115 L1033.5 119 L1035.5 112 L1030 107.5 L1037 107Z" fill="#FFD36B"/>
-      <!-- a small tree on the roof -->
-      <g transform="translate(340 140)"><path d="M30 0 L54 40 H44 L60 64 H0 L16 40 H6Z" fill="#1D5A3C"/><rect x="26" y="64" width="8" height="8" fill="#5A3A22"/>
-        <g class="fl"><circle cx="22" cy="34" r="3" fill="#FF3B4E"/><circle cx="40" cy="48" r="3" fill="#FFC94A"/><circle cx="18" cy="56" r="3" fill="#5AB8FF"/><circle cx="36" cy="22" r="3" fill="#3DFF8A"/></g>
-        <path d="M30 -9 L32 -3 L38 -3 L33 1 L35 7 L30 3.5 L25 7 L27 1 L22 -3 L28 -3Z" fill="#FFD36B"/></g>
-      <!-- Cheeto: white and orange, in a Santa hat -->
-      <g transform="translate(520 120)">
-        <path class="tail" d="M58 78 C92 82 100 60 90 46" fill="none" stroke="#E08A3C" stroke-width="9" stroke-linecap="round"/>
-        <path d="M14 82 C8 46 22 26 40 26 C58 26 72 46 66 82Z" fill="#F4EEE4"/>
-        <path d="M18 70 C22 50 34 40 44 40 C40 56 32 70 18 70Z" fill="#E08A3C"/>
-        <g class="head"><path d="M24 14 L22 -4 L36 8Z M56 14 L58 -4 L44 8Z" fill="#E08A3C"/><circle cx="40" cy="18" r="17" fill="#F4EEE4"/><path d="M26 10 C30 2 40 0 44 6 C38 10 32 16 26 18Z" fill="#E08A3C"/>
-          <path d="M25 5 C30 -8 46 -16 66 -14 C58 -10 56 -2 55 5Z" fill="#D6264F"/><rect x="22" y="2" width="36" height="7" rx="3.5" fill="#F4EEE4"/><circle cx="66" cy="-14" r="4.5" fill="#F4EEE4"/></g>
-      </g>
-      <!-- Teeto: ginger, in a Santa hat -->
-      <g transform="translate(610 116)">
-        <path class="tail t2" d="M62 82 C100 86 106 60 94 44" fill="none" stroke="#D9792B" stroke-width="12" stroke-linecap="round"/>
-        <path d="M12 86 C6 46 22 26 42 26 C62 26 78 46 72 86Z" fill="#D9792B"/>
-        <path d="M24 50 Q42 58 60 50 M22 62 Q42 70 62 62" stroke="#A9541A" stroke-width="4" fill="none"/>
-        <g class="head h2"><path d="M24 14 L22 -6 L37 8Z M60 14 L62 -6 L47 8Z" fill="#D9792B"/><circle cx="42" cy="18" r="18" fill="#D9792B"/><path d="M32 6 Q42 12 52 6" stroke="#A9541A" stroke-width="3" fill="none"/>
-          <path d="M59 4 C54 -9 38 -17 18 -16 C26 -11 28 -3 29 4Z" fill="#D6264F"/><rect x="24" y="1" width="38" height="7" rx="3.5" fill="#F4EEE4"/><circle cx="18" cy="-16" r="4.5" fill="#F4EEE4"/></g>
-      </g>
-      <g id="ledgeLights"></g>
-      <text x="560" y="250" text-anchor="middle" font-family="Newsreader" font-style="italic" font-size="18" fill="#BCC8E0">Cheeto</text>
-      <text x="652" y="250" text-anchor="middle" font-family="Newsreader" font-style="italic" font-size="18" fill="#BCC8E0">Teeto</text>
-    </svg>
-  </section>
-
-  <section class="close" id="close">
-    <h2>Merry Christmas</h2>
+  <section class="close">
+    <h2>From the three of us</h2>
     <p>Wishing you warm lights, good food and your favourite people close by this Christmas, from Prasun, Cheeto and Teeto.</p>
-    <div class="tools">
-      <button class="btn warm" id="shareBtn" type="button">Share this greeting</button>
-      <a class="btn" href="../">Visit my homepage</a>
-    </div>
-    <p class="foot">The map, trees, lights and snow are drawn live in your browser with three.js.</p>
+    <div class="tools"><a class="btn" href="../">Visit my homepage</a></div>
   </section>
 </main>
+<footer>Drawn in code, one snowflake at a time. No snow globes were dropped in the making of this page.</footer>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script type="module" src="app.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
