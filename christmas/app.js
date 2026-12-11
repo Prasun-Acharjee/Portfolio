@@ -54,7 +54,7 @@ $('#when').innerHTML = countdown();
 
 /* ---------------------------------------------------------------- the hill */
 // One smooth, snowy hill: a slice of a big sphere sitting on the floor of the globe.
-const FLOOR = -0.56, MA = 0.8, MH = 0.32;
+const FLOOR = -0.56, MA = 0.8, MH = 0.4;
 const MR = (MA * MA + MH * MH) / (2 * MH), MCY = FLOOR + MH - MR;
 const FLOOR_R = Math.sqrt(1 - FLOOR * FLOOR) - 0.01;
 function surface(x, z) {
@@ -67,22 +67,22 @@ function normalAt(x, z) {
   return [x / MR, (y - MCY) / MR, z / MR];
 }
 
-const treeAt = [0.03, -0.24];
-const houseAt = [-0.4, -0.04];
-const snowmanAt = [0.36, 0.08];
-const catsAt = [-0.1, 0.3];
+const treeAt = [0.02, -0.27];
+const houseAt = [-0.43, -0.04];
+const snowmanAt = [0.42, 0.05];
+const catsAt = [-0.06, 0.33];
 const HOUSE_YAW = -0.6;
 const gifts = [
-  { at: [treeAt[0] + 0.14, treeAt[1] + 0.08], box: '#D6264F', ribbon: '#F2C14E', item: 'fish', w: 0.072, line: 'A fish. Teeto has already claimed it.' },
-  { at: [treeAt[0] - 0.13, treeAt[1] + 0.09], box: '#3D6FB6', ribbon: '#FFFFFF', item: 'star', w: 0.064, line: 'A spare star, just in case.' },
-  { at: [treeAt[0] + 0.01, treeAt[1] + 0.15], box: '#E8B23A', ribbon: '#D6264F', item: 'heart', w: 0.058, line: 'A little love from all three of us.' }
+  { at: [treeAt[0] + 0.19, treeAt[1] + 0.1], box: '#D6264F', ribbon: '#F2C14E', item: 'fish', w: 0.1, line: 'A fish. Teeto has already claimed it.' },
+  { at: [treeAt[0] - 0.18, treeAt[1] + 0.11], box: '#3D6FB6', ribbon: '#FFFFFF', item: 'star', w: 0.09, line: 'A spare star, just in case.' },
+  { at: [treeAt[0] + 0.02, treeAt[1] + 0.19], box: '#E8B23A', ribbon: '#D6264F', item: 'heart', w: 0.082, line: 'A little love from all three of us.' }
 ].map(g => ({ ...g, t: -1 }));
 
 /* ---------------------------------------------------------------- the cottage */
 function box(x0, x1, y0, y1, z0, z1) {
   return [[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1], [x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]];
 }
-const HS = 1.25, HW = 0.055, HD = 0.04, HH = 0.06, RH = 0.05;
+const HS = 1.8, HW = 0.055, HD = 0.04, HH = 0.06, RH = 0.05;
 const house = { v: [...box(-HW, HW, 0, HH, -HD, HD), [-HW, HH + RH, 0], [HW, HH + RH, 0]], f: [] };
 // the roof overhangs the walls a little: eave corners 10 to 13, ridge ends 14 and 15
 house.v.push([-HW - 0.008, HH - 0.006, HD + 0.012], [HW + 0.008, HH - 0.006, HD + 0.012], [HW + 0.008, HH - 0.006, -HD - 0.012], [-HW - 0.008, HH - 0.006, -HD - 0.012]);
@@ -275,9 +275,9 @@ function bulb(i) {
 }
 function drawTree(x, z) {
   const [px, py] = proj(x, surface(x, z), z);
-  const h = 0.3 * ct * S, w = 0.17 * S;
+  const h = 0.42 * ct * S, w = 0.24 * S;
   ctx.fillStyle = pal.trunk;
-  ctx.fillRect(px - 0.012 * S, py - 0.035 * S, 0.024 * S, 0.035 * S);
+  ctx.fillRect(px - 0.016 * S, py - 0.045 * S, 0.032 * S, 0.045 * S);
   const tiers = [[0.1, 0.5, 1], [0.38, 0.75, 0.78], [0.62, 1, 0.55]];
   tiers.forEach(([b, t, s], i) => {
     ctx.beginPath();
@@ -294,16 +294,16 @@ function drawTree(x, z) {
     const bx = px + lx * w * (1.05 - ly) * 0.95, by = py - h * (0.1 + ly * 0.82);
     ctx.fillStyle = col;
     ctx.globalAlpha = 0.35 * tw * (play.treeMode === 2 ? 1 : pal.glow);
-    ctx.beginPath(); ctx.arc(bx, by, (play.treeMode === 2 ? 0.02 : 0.016) * S, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.arc(bx, by, (play.treeMode === 2 ? 0.027 : 0.022) * S, 0, TAU); ctx.fill();
     ctx.globalAlpha = 0.5 + 0.5 * tw;
-    ctx.beginPath(); ctx.arc(bx, by, 0.0065 * S, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.arc(bx, by, 0.009 * S, 0, TAU); ctx.fill();
     ctx.globalAlpha = 1;
   });
   ctx.globalAlpha = 0.3 * pal.glow + 0.15;
   ctx.fillStyle = pal.star;
-  ctx.beginPath(); ctx.arc(px, py - h, 0.03 * S, 0, TAU); ctx.fill();
+  ctx.beginPath(); ctx.arc(px, py - h, 0.042 * S, 0, TAU); ctx.fill();
   ctx.globalAlpha = 1;
-  star(px, py - h, 0.024 * S); ctx.fill();
+  star(px, py - h, 0.034 * S); ctx.fill();
   hit('tree', px - w / 2, py - h - 0.03 * S, px + w / 2, py, { ax: px, ay: py - h - 0.03 * S });
 }
 
@@ -360,13 +360,13 @@ function drawCat(cat, x, z, sizeY, lift) {
 function catLift(i) {
   if (play.catT < 0) return 0;
   const t = play.catT - i * 0.12;
-  return t > 0 && t < 0.42 ? 0.07 * Math.sin(Math.PI * t / 0.42) : 0;
+  return t > 0 && t < 0.42 ? 0.09 * Math.sin(Math.PI * t / 0.42) : 0;
 }
 function drawCats() {
   const [x, z] = catsAt;
-  const ox = 0.05;
+  const ox = 0.072;
   const dx = Math.cos(-rot) * ox, dz = -Math.sin(-rot) * ox;
-  const spots = [[cats[0], [x - dx, z - dz], 0.125, 0], [cats[1], [x + dx, z + dz], 0.135, 1]];
+  const spots = [[cats[0], [x - dx, z - dz], 0.18, 0], [cats[1], [x + dx, z + dz], 0.195, 1]];
   spots.sort((a, b) => depthOf(a[1][0], 0, a[1][1]) - depthOf(b[1][0], 0, b[1][1]));
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
   for (const [cat, p, size, i] of spots) {
@@ -378,14 +378,14 @@ function drawCats() {
 
 function drawSnowman(x, z) {
   const [px, py] = proj(x, surface(x, z), z);
-  const r1 = 0.052 * S, r2 = 0.038 * S, r3 = 0.029 * S;
+  const r1 = 0.075 * S, r2 = 0.055 * S, r3 = 0.042 * S;
   const c1 = py - r1 * 0.92, c2 = c1 - r1 - r2 * 0.6, c3 = c2 - r2 - r3 * 0.62;
   // stick arms, waving when bothered
   const wave = play.armT >= 0 ? Math.sin(play.armT * 18) * 0.5 * Math.max(0, 1 - play.armT / 1.2) : 0;
-  ctx.strokeStyle = pal.trunk; ctx.lineWidth = 0.007 * S; ctx.lineCap = 'round';
+  ctx.strokeStyle = pal.trunk; ctx.lineWidth = 0.009 * S; ctx.lineCap = 'round';
   for (const side of [-1, 1]) {
     const a = (side < 0 ? Math.PI + 0.5 : -0.5) + side * wave;
-    const sx = px + side * r2 * 0.8, sy = c2 - r2 * 0.1, l = 0.07 * S;
+    const sx = px + side * r2 * 0.8, sy = c2 - r2 * 0.1, l = 0.1 * S;
     const ex = sx + Math.cos(a) * l * (side < 0 ? 1 : 1), ey = sy - Math.abs(Math.sin(a)) * l;
     ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ex, ey);
     ctx.moveTo(sx + (ex - sx) * 0.7, sy + (ey - sy) * 0.7); ctx.lineTo(ex + side * 0.012 * S, sy + (ey - sy) * 0.7 - 0.014 * S);
@@ -398,21 +398,21 @@ function drawSnowman(x, z) {
   }
   // buttons, eyes, a carrot and a scarf
   ctx.fillStyle = '#1E2433';
-  for (const k of [-0.35, 0.05, 0.45]) { ctx.beginPath(); ctx.arc(px, c2 + k * r2 * 0.9 + (k > 0.3 ? r2 * 0.35 : 0), 0.0045 * S, 0, TAU); ctx.fill(); }
-  ctx.beginPath(); ctx.arc(px - r3 * 0.35, c3 - r3 * 0.2, 0.004 * S, 0, TAU); ctx.arc(px + r3 * 0.35, c3 - r3 * 0.2, 0.004 * S, 0, TAU); ctx.fill();
+  for (const k of [-0.35, 0.05, 0.45]) { ctx.beginPath(); ctx.arc(px, c2 + k * r2 * 0.9 + (k > 0.3 ? r2 * 0.35 : 0), 0.0065 * S, 0, TAU); ctx.fill(); }
+  ctx.beginPath(); ctx.arc(px - r3 * 0.35, c3 - r3 * 0.2, 0.006 * S, 0, TAU); ctx.fill(); ctx.beginPath(); ctx.arc(px + r3 * 0.35, c3 - r3 * 0.2, 0.006 * S, 0, TAU); ctx.fill();
   ctx.fillStyle = '#F08A24';
-  ctx.beginPath(); ctx.moveTo(px, c3 - 0.004 * S); ctx.lineTo(px + 0.034 * S, c3 + 0.004 * S); ctx.lineTo(px, c3 + 0.008 * S); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(px, c3 - 0.006 * S); ctx.lineTo(px + 0.05 * S, c3 + 0.006 * S); ctx.lineTo(px, c3 + 0.012 * S); ctx.closePath(); ctx.fill();
   ctx.fillStyle = '#D6264F';
-  ctx.beginPath(); ctx.ellipse(px, c3 + r3 * 0.95, r3 * 1.05, 0.008 * S, 0, 0, TAU); ctx.fill();
-  ctx.beginPath(); ctx.moveTo(px + r3 * 0.4, c3 + r3); ctx.lineTo(px + r3 * 0.75, c3 + r3 + 0.032 * S); ctx.lineTo(px + r3 * 0.25, c3 + r3 + 0.03 * S); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(px, c3 + r3 * 0.95, r3 * 1.05, 0.012 * S, 0, 0, TAU); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(px + r3 * 0.4, c3 + r3); ctx.lineTo(px + r3 * 0.75, c3 + r3 + 0.046 * S); ctx.lineTo(px + r3 * 0.25, c3 + r3 + 0.043 * S); ctx.closePath(); ctx.fill();
   // a top hat, which jumps and spins when you poke him
   let hop = 0, spin = 1;
-  if (play.hatT >= 0 && play.hatT < 0.8) { const t = play.hatT / 0.8; hop = Math.sin(Math.PI * t) * 0.11 * S; spin = Math.cos(t * TAU * 2); }
-  const hy = c3 - r3 * 0.78 - hop, bw = r3 * 1.25 * Math.max(0.08, Math.abs(spin)), cw = r3 * 0.78 * Math.max(0.08, Math.abs(spin)), chh = 0.04 * S;
+  if (play.hatT >= 0 && play.hatT < 0.8) { const t = play.hatT / 0.8; hop = Math.sin(Math.PI * t) * 0.14 * S; spin = Math.cos(t * TAU * 2); }
+  const hy = c3 - r3 * 0.78 - hop, bw = r3 * 1.25 * Math.max(0.08, Math.abs(spin)), cw = r3 * 0.78 * Math.max(0.08, Math.abs(spin)), chh = 0.056 * S;
   ctx.fillStyle = '#1E2433';
-  ctx.beginPath(); ctx.ellipse(px, hy, bw, 0.007 * S, 0, 0, TAU); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(px, hy, bw, 0.01 * S, 0, 0, TAU); ctx.fill();
   ctx.fillRect(px - cw, hy - chh, cw * 2, chh);
-  ctx.fillStyle = '#D6264F'; ctx.fillRect(px - cw, hy - 0.013 * S, cw * 2, 0.007 * S);
+  ctx.fillStyle = '#D6264F'; ctx.fillRect(px - cw, hy - 0.018 * S, cw * 2, 0.01 * S);
   hit('snowman', px - r1, hy - chh, px + r1, py, { ax: px, ay: hy - chh });
 }
 
@@ -424,7 +424,7 @@ function drawGift(g) {
   const ease = 1 - Math.pow(1 - open, 3);
   // what's inside, rising out of the box
   if (open > 0) {
-    const iy = py - h - ease * 0.075 * S, sz = (0.5 + 0.5 * ease) * w * 0.42;
+    const iy = py - h - ease * 0.1 * S, sz = (0.5 + 0.5 * ease) * w * 0.42;
     ctx.save(); ctx.globalAlpha = Math.min(1, open * 1.4);
     if (g.item === 'fish') {
       ctx.fillStyle = '#5FA4D6';
@@ -571,14 +571,13 @@ function flakeDots(list, settled) {
   ctx.beginPath();
   for (const f of list) {
     const [x, y] = proj(f.x, f.y, f.z);
-    const r = Math.max(0.9 * dpr, f.r * S * (settled ? 0.8 : 1));
+    const r = Math.max(0.9 * dpr, f.r * S * (settled ? 0.7 : 1));
     ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, TAU);
   }
   ctx.fillStyle = pal.flake;
   ctx.fill();
   if (!settled) { ctx.strokeStyle = pal.flakeEdge; ctx.lineWidth = 0.6 * dpr; ctx.stroke(); }
-  else { ctx.strokeStyle = pal.dark ? 'rgba(15,26,43,.18)' : 'rgba(22,41,74,.12)'; ctx.lineWidth = 0.5 * dpr; ctx.stroke(); }
-}
+  }
 // a settled flake shows when the slope it sits on faces us
 function showsSettled(f) {
   const [nx, ny, nz] = normalAt(f.x, f.z);
@@ -710,7 +709,7 @@ const TREE_LINES = ['Back to the classics.', 'All gold, very fancy.', 'Party mod
 function poke(id, gift) {
   if (id === 'tree') {
     play.treeMode = (play.treeMode + 1) % 3;
-    const [px, py, pz] = [treeAt[0], surface(treeAt[0], treeAt[1]) + 0.3, treeAt[1]];
+    const [px, py, pz] = [treeAt[0], surface(treeAt[0], treeAt[1]) + 0.42, treeAt[1]];
     for (let i = 0; i < 18; i++) {
       const a = R() * TAU, s = 0.15 + R() * 0.25;
       play.sparks.push({ x: px, y: py, z: pz, vx: Math.cos(a) * s, vy: 0.1 + R() * 0.3, vz: Math.sin(a) * s, age: 0, life: 0.9 + R() * 0.5, c: R() < 0.5 ? '#F2C14E' : '#FFF4D6' });
