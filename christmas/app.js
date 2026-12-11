@@ -816,7 +816,7 @@ if (document.fonts && document.fonts.load) document.fonts.load('700 20px "Bricol
 if (OG) {
   // a still frame with the snow mid-fall, for the link preview
   rot = 0.55; shake(1.1);
-  for (let i = 0; i < 95; i++) step(1 / 60);
+  for (let i = 0; i < 130; i++) step(1 / 60);
   render();
   root.classList.add('og-ready');
 } else if (reduce) {
