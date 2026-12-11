@@ -962,7 +962,7 @@ themeBtn.addEventListener('click', () => {
 /* ---------------------------------------------------------------- send one */
 const toInput = $('#toInput'), linkOut = $('#linkOut'), plate1 = $('#plate1'), status = $('#status');
 function linkFor(n) {
-  const u = new URL(location.pathname, location.origin);
+  const u = new URL(location.pathname.replace(/index\.html$/, ''), location.origin);
   if (n) u.searchParams.set('to', n);
   return u.toString();
 }

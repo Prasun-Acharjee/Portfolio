@@ -53,7 +53,10 @@ a{color:inherit;text-underline-offset:.2em}
 
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:clamp(16px,4vw,64px);
-  padding:clamp(8px,3vh,40px) var(--gut) clamp(40px,8vh,96px);min-height:calc(100svh - 74px)}
+  padding:clamp(8px,3vh,40px) var(--gut) clamp(40px,8vh,96px);min-height:calc(100svh - 74px);
+  grid-template-areas:"copy globe" "try globe";align-content:center;row-gap:24px}
+.copy{grid-area:copy;align-self:end}
+.globe{grid-area:globe}
 .kicker{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
 .kicker b{color:var(--route)}
 .greet{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(56px,8.4vw,128px);line-height:.95;letter-spacing:-.025em;margin-top:14px;overflow-wrap:anywhere}
@@ -76,7 +79,7 @@ a{color:inherit;text-underline-offset:.2em}
 .globe{position:relative;margin:0;display:flex;flex-direction:column;align-items:center}
 #globe{display:block;width:100%;max-width:600px;aspect-ratio:9/10.4;touch-action:pan-y;cursor:grab;border-radius:24px}
 #globe:active{cursor:grabbing}
-.try{width:100%;max-width:520px;margin-top:6px;border:1.5px solid var(--grid);background:var(--sheet);border-radius:14px;padding:14px 16px 16px}
+.try{grid-area:try;align-self:start;width:100%;max-width:520px;border:1.5px solid var(--grid);background:var(--sheet);border-radius:14px;padding:14px 16px 16px}
 .try h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);font-weight:700;margin-bottom:10px;display:flex;justify-content:space-between;gap:12px}
 .try h2 span{letter-spacing:.04em;text-transform:none;font-weight:600;color:var(--route)}
 .try ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
@@ -115,7 +118,8 @@ a{color:inherit;text-underline-offset:.2em}
 footer{padding:28px var(--gut) 40px;font-size:13px;color:var(--ink3)}
 
 @media (max-width:860px){
-  .hero{grid-template-columns:minmax(0,1fr);min-height:0;gap:8px}
+  .hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "globe" "try";min-height:0;gap:8px}
+  .try{justify-self:center}
   .send{grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){.btn,.theme-btn,.theme-btn svg{transition:none}}
@@ -157,20 +161,20 @@ footer{padding:28px var(--gut) 40px;font-size:13px;color:var(--ink3)}
     <figure class="globe">
       <canvas id="globe" tabindex="0" role="img" aria-label="A snow globe with a snowy hill, a cottage, a Christmas tree with presents, a snowman, and two cats, Cheeto and Teeto, in Santa hats. Use the arrow keys to turn it and Space to shake it."></canvas>
       <p class="sr" id="say" aria-live="polite"></p>
-      <div class="try">
-        <h2>Things to try <span id="tally">0 of 7</span></h2>
-        <ul>
-          <li><button type="button" data-act="shake" aria-pressed="false"><i aria-hidden="true"></i>Shake the globe</button></li>
-          <li><button type="button" data-act="tree" aria-pressed="false"><i aria-hidden="true"></i>Change the tree lights</button></li>
-          <li><button type="button" data-act="gift" aria-pressed="false"><i aria-hidden="true"></i>Open a present</button></li>
-          <li><button type="button" data-act="snowman" aria-pressed="false"><i aria-hidden="true"></i>Bother the snowman</button></li>
-          <li><button type="button" data-act="cats" aria-pressed="false"><i aria-hidden="true"></i>Say hi to Cheeto and Teeto</button></li>
-          <li><button type="button" data-act="house" aria-pressed="false"><i aria-hidden="true"></i>Switch the lights off</button></li>
-          <li><button type="button" data-act="sleigh" aria-pressed="false"><i aria-hidden="true"></i>Spot the sleigh</button></li>
-        </ul>
-        <p class="done" id="done" hidden>That’s everything. Merry Christmas from all three of us!</p>
-      </div>
     </figure>
+    <div class="try">
+      <h2>Things to try <span id="tally">0 of 7</span></h2>
+      <ul>
+        <li><button type="button" data-act="shake" aria-pressed="false"><i aria-hidden="true"></i>Shake the globe</button></li>
+        <li><button type="button" data-act="tree" aria-pressed="false"><i aria-hidden="true"></i>Change the tree lights</button></li>
+        <li><button type="button" data-act="gift" aria-pressed="false"><i aria-hidden="true"></i>Open a present</button></li>
+        <li><button type="button" data-act="snowman" aria-pressed="false"><i aria-hidden="true"></i>Bother the snowman</button></li>
+        <li><button type="button" data-act="cats" aria-pressed="false"><i aria-hidden="true"></i>Say hi to Cheeto and Teeto</button></li>
+        <li><button type="button" data-act="house" aria-pressed="false"><i aria-hidden="true"></i>Switch the lights off</button></li>
+        <li><button type="button" data-act="sleigh" aria-pressed="false"><i aria-hidden="true"></i>Spot the sleigh</button></li>
+      </ul>
+      <p class="done" id="done" hidden>That’s everything. Merry Christmas from all three of us!</p>
+    </div>
   </section>
 
   <section class="send" id="send">
