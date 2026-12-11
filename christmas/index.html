@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Merry Christmas from Prasun</title>
-<meta name="description" content="A snow globe of home from Prasun, Cheeto and Teeto. Turn it, shake it, then send one to someone with their name on the base.">
+<meta name="description" content="A Christmas snow globe from Prasun, Cheeto and Teeto. Turn it, shake it, then send one to someone with their name on the base.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Merry Christmas from Prasun">
-<meta property="og:description" content="A snow globe of home with Cheeto and Teeto inside. Give it a shake, then send one with someone's name on it.">
+<meta property="og:description" content="A snow globe with a snowman, presents and Cheeto and Teeto inside. Give it a shake, then send one with someone's name on it.">
 <meta property="og:image" content="https://prasun-portfolio-gamma.vercel.app/christmas/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -18,24 +18,24 @@
 <style>
 :root{
   --paper:#ECEFE8;--paper2:#E3E8DF;--sheet:#F7F9F4;--ink:#16294A;--ink2:#46546B;--ink3:#5F6B7E;
-  --route:#C0185C;--contour:#A88C5A;--park:#3F7A3B;--grid:#D3D9CF;
-  --plate:#16294A;--plateText:#E8C277;
+  --route:#C0185C;--park:#3F7A3B;--grid:#D3D9CF;
+  --plate:#16294A;--plateText:#E8C277;--dot:rgba(22,41,74,.09);
   --ease-out:cubic-bezier(.23,1,.32,1);
   --gut:clamp(20px,5vw,72px);
   color-scheme:light;
 }
 [data-theme=dark]{
   --paper:#0F1A2B;--paper2:#132036;--sheet:#16233A;--ink:#E6ECF5;--ink2:#A9B6C9;--ink3:#8E9BB0;
-  --route:#FF4F8B;--contour:#8C7A55;--park:#6DAF68;--grid:#22324D;
-  --plate:#070E1A;--plateText:#E8C277;
+  --route:#FF4F8B;--park:#6DAF68;--grid:#22324D;
+  --plate:#070E1A;--plateText:#E8C277;--dot:rgba(230,236,245,.11);
   color-scheme:dark;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--paper);-webkit-text-size-adjust:100%}
 body{color:var(--ink);font:17px/1.6 "Bricolage Grotesque",system-ui,sans-serif;overflow-x:hidden;
   background:var(--paper);
-  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
-  background-size:64px 64px;background-position:-1px -1px}
+  background-image:radial-gradient(circle at 18% 26%,var(--dot) 0 2px,transparent 2.5px),radial-gradient(circle at 72% 64%,var(--dot) 0 1.5px,transparent 2px),radial-gradient(circle at 44% 88%,var(--dot) 0 1px,transparent 1.5px);
+  background-size:120px 120px,84px 84px,56px 56px}
 ::selection{background:var(--route);color:#fff}
 a{color:inherit;text-underline-offset:.2em}
 :focus-visible{outline:2px solid var(--route);outline-offset:3px;border-radius:4px}
@@ -76,12 +76,19 @@ a{color:inherit;text-underline-offset:.2em}
 .globe{position:relative;margin:0;display:flex;flex-direction:column;align-items:center}
 #globe{display:block;width:100%;max-width:600px;aspect-ratio:9/10.4;touch-action:pan-y;cursor:grab;border-radius:24px}
 #globe:active{cursor:grabbing}
-.legend{width:100%;max-width:520px;margin-top:6px;border:1.5px solid var(--grid);background:var(--sheet);border-radius:10px;padding:12px 16px;font-size:13.5px;color:var(--ink2)}
-.legend h2{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);font-weight:700;margin-bottom:6px}
-.legend ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px}
-.legend li{display:flex;align-items:center;gap:9px;line-height:1.35}
-.legend svg{width:22px;height:16px;flex:none}
-.legend .scale{margin-top:8px;font-family:Newsreader,serif;font-style:italic;font-size:14px;color:var(--ink3)}
+.try{width:100%;max-width:520px;margin-top:6px;border:1.5px solid var(--grid);background:var(--sheet);border-radius:14px;padding:14px 16px 16px}
+.try h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);font-weight:700;margin-bottom:10px;display:flex;justify-content:space-between;gap:12px}
+.try h2 span{letter-spacing:.04em;text-transform:none;font-weight:600;color:var(--route)}
+.try ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.try button{font:600 14px/1 "Bricolage Grotesque",sans-serif;color:var(--ink);background:var(--paper);border:1.5px solid var(--grid);border-radius:999px;padding:9px 13px 9px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:transform 160ms var(--ease-out),border-color 150ms ease,background-color 150ms ease}
+.try button:active{transform:scale(.96)}
+.try button i{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--ink3);display:inline-grid;place-items:center;font-style:normal;font-size:11px;line-height:1;color:#fff;flex:none}
+.try button[aria-pressed=true]{border-color:var(--park)}
+.try button[aria-pressed=true] i{background:var(--park);border-color:var(--park)}
+.try button[aria-pressed=true] i::before{content:"✓"}
+@media (hover:hover) and (pointer:fine){.try button:hover{border-color:var(--route)}}
+.try .done{margin-top:12px;font-family:Newsreader,serif;font-style:italic;font-size:17px;color:var(--route)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* send one */
 .send{padding:clamp(48px,9vh,110px) var(--gut);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;border-top:1.5px solid var(--grid);background:var(--paper)}
@@ -111,12 +118,11 @@ footer{padding:28px var(--gut) 40px;font-size:13px;color:var(--ink3)}
   .hero{grid-template-columns:minmax(0,1fr);min-height:0;gap:8px}
   .send{grid-template-columns:minmax(0,1fr)}
 }
-@media (max-width:480px){.legend ul{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.btn,.theme-btn,.theme-btn svg{transition:none}}
 
 /* social preview card, rendered once and saved as og.png */
-.og body{width:1200px;height:630px;overflow:hidden;background-size:60px 60px}
-.og .top,.og .tools,.og .hint,.og .legend,.og .send,.og .close,.og footer{display:none}
+.og body{width:1200px;height:630px;overflow:hidden}
+.og .top,.og .tools,.og .hint,.og .try,.og .send,.og .close,.og footer{display:none}
 .og .hero{width:1200px;height:630px;min-height:0;padding:0 40px 0 84px;grid-template-columns:600px 476px;gap:0}
 .og .greet{font-size:118px}
 .og .gloss{font-size:34px}
@@ -136,7 +142,7 @@ footer{padding:28px var(--gut) 40px;font-size:13px;color:var(--ink3)}
 <main>
   <section class="hero">
     <div class="copy">
-      <p class="kicker" id="kicker">A snow globe of home <b>·</b> Christmas 2026</p>
+      <p class="kicker" id="kicker">A snow globe for you <b>·</b> Christmas 2026</p>
       <h1 class="greet"><span>Merry Christmas</span><span class="to" id="toLine" hidden></span></h1>
       <p class="gloss">from Prasun, Cheeto and Teeto</p>
       <p class="when" id="when">Christmas falls on Friday, 25 December.</p>
@@ -145,23 +151,25 @@ footer{padding:28px var(--gut) 40px;font-size:13px;color:var(--ink3)}
         <button class="btn" id="motionBtn" type="button" hidden>Shake with my phone</button>
         <a class="btn" href="#send">Send one to someone</a>
       </div>
-      <p class="hint" id="hint">Drag the globe to turn it. Flick it hard to stir up the snow.</p>
+      <p class="hint" id="hint">Drag to turn it, flick it to stir up the snow, and tap anything inside.</p>
     </div>
 
     <figure class="globe">
-      <canvas id="globe" tabindex="0" role="img" aria-label="A snow globe holding a small terraced hill, with a red path winding up to a cottage, a Christmas tree and two cats, Cheeto and Teeto, in Santa hats. Use the arrow keys to turn it and Space to shake it."></canvas>
-      <figcaption class="legend">
-        <h2>Key</h2>
+      <canvas id="globe" tabindex="0" role="img" aria-label="A snow globe with a snowy hill, a cottage, a Christmas tree with presents, a snowman, and two cats, Cheeto and Teeto, in Santa hats. Use the arrow keys to turn it and Space to shake it."></canvas>
+      <p class="sr" id="say" aria-live="polite"></p>
+      <div class="try">
+        <h2>Things to try <span id="tally">0 of 7</span></h2>
         <ul>
-          <li><svg viewBox="0 0 22 16" aria-hidden="true"><path d="M1 12 C6 12 7 4 12 4 S17 9 21 8" fill="none" stroke="var(--route)" stroke-width="2.6" stroke-linecap="round"/></svg>The long way home</li>
-          <li><svg viewBox="0 0 22 16" aria-hidden="true"><path d="M5 8 L11 3 L17 8 V14 H5Z" fill="#B23A3A"/><path d="M4 8.5 L11 2.5 L18 8.5" fill="none" stroke="var(--sheet)" stroke-width="1.8"/><rect x="9.5" y="9.5" width="3" height="3" fill="#FFD36B"/></svg>Home, lights on</li>
-          <li><svg viewBox="0 0 22 16" aria-hidden="true"><path d="M11 1.5 L16 8 H14 L18 13.5 H4 L8 8 H6Z" fill="#2E7D4F"/><circle cx="11" cy="1.6" r="1.4" fill="#E8B23A"/></svg>The tree</li>
-          <li><svg viewBox="0 0 22 16" aria-hidden="true"><path d="M4 15 C3 9 5 6 8 6 C11 6 13 9 12 15Z" fill="#F4EEE4" stroke="var(--ink3)" stroke-width=".6"/><path d="M11 15 C10 9 12 6 15 6 C18 6 20 9 19 15Z" fill="#D9792B"/><path d="M5 5 L8 1 L11 5Z M12 5 L15 1 L18 5Z" fill="#D6264F"/></svg>Cheeto and Teeto</li>
-          <li><svg viewBox="0 0 22 16" aria-hidden="true"><path d="M1 13 C6 9 9 12 13 8 S19 6 21 5" fill="none" stroke="var(--contour)" stroke-width="1.3"/><path d="M1 15.5 C6 12 10 14.5 14 11 S19 9 21 8.5" fill="none" stroke="var(--contour)" stroke-width="1.3"/></svg>Contours, every 40 m</li>
-          <li><svg viewBox="0 0 22 16" aria-hidden="true"><circle cx="5" cy="5" r="1.8" fill="var(--ink3)"/><circle cx="12" cy="10" r="1.5" fill="var(--ink3)"/><circle cx="17" cy="4" r="1.2" fill="var(--ink3)"/><circle cx="8" cy="13" r="1.1" fill="var(--ink3)"/></svg>Snow, falling or settled</li>
+          <li><button type="button" data-act="shake" aria-pressed="false"><i aria-hidden="true"></i>Shake the globe</button></li>
+          <li><button type="button" data-act="tree" aria-pressed="false"><i aria-hidden="true"></i>Change the tree lights</button></li>
+          <li><button type="button" data-act="gift" aria-pressed="false"><i aria-hidden="true"></i>Open a present</button></li>
+          <li><button type="button" data-act="snowman" aria-pressed="false"><i aria-hidden="true"></i>Bother the snowman</button></li>
+          <li><button type="button" data-act="cats" aria-pressed="false"><i aria-hidden="true"></i>Say hi to Cheeto and Teeto</button></li>
+          <li><button type="button" data-act="house" aria-pressed="false"><i aria-hidden="true"></i>Switch the lights off</button></li>
+          <li><button type="button" data-act="sleigh" aria-pressed="false"><i aria-hidden="true"></i>Spot the sleigh</button></li>
         </ul>
-        <p class="scale">Not to scale. Some liberties taken with the weather.</p>
-      </figcaption>
+        <p class="done" id="done" hidden>That’s everything. Merry Christmas from all three of us!</p>
+      </div>
     </figure>
   </section>
 
