@@ -85,6 +85,20 @@ for (let k = 1; k < N; k++) {
     }
   }
 }
+// spread each dent out into a smooth bay, so the cut edges stay clean
+for (let k = 1; k < N; k++) {
+  const L = layers[k], base = BASE[k], f = new Float32Array(M), orig = new Float32Array(M);
+  for (let i = 0; i < M; i++) {
+    const a = i / M * TAU;
+    orig[i] = base * (1 + 0.085 * Math.sin(2 * a + ph[0] + k * 0.4) + 0.055 * Math.sin(3 * a + ph[1] - k * 0.55) + 0.035 * Math.sin(5 * a + ph[2] + k * 0.9));
+    f[i] = L.r[i] / orig[i];
+  }
+  for (let i = 0; i < M; i++) {
+    let m = 1;
+    for (let d = -9; d <= 9; d++) { const j = (i + d + M) % M, t = d / 9; m = Math.min(m, f[j] + (1 - f[j]) * t * t); }
+    L.r[i] = orig[i] * m;
+  }
+}
 // local outline points and outward edge normals, worked out once
 for (const L of layers) {
   L.px = new Float32Array(M); L.pz = new Float32Array(M);
@@ -127,7 +141,7 @@ const route = [];
   // up the last steps and along to the door
   const last = route[route.length - 1];
   const c = Math.cos(HOUSE_YAW), sn = Math.sin(HOUSE_YAW);
-  const door = [houseAt[0] + 0.06 * sn, houseAt[1] + 0.06 * c];
+  const door = [houseAt[0] + 0.07 * sn, houseAt[1] + 0.07 * c];
   for (let s = 1; s <= 24; s++) {
     const t = s / 24, x = last.x + (door[0] - last.x) * t, z = last.z + (door[1] - last.z) * t;
     route.push({ x, z, k: ground(x, z) });
@@ -138,7 +152,7 @@ const route = [];
 function box(x0, x1, y0, y1, z0, z1) {
   return [[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1], [x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]];
 }
-const HW = 0.055, HD = 0.04, HH = 0.06, RH = 0.05;
+const HS = 1.25, HW = 0.055, HD = 0.04, HH = 0.06, RH = 0.05;
 const house = { v: [...box(-HW, HW, 0, HH, -HD, HD), [-HW, HH + RH, 0], [HW, HH + RH, 0]], f: [] };
 // the roof overhangs the walls a little: eave corners 10 to 13, ridge ends 14 and 15
 house.v.push([-HW - 0.008, HH - 0.006, HD + 0.012], [HW + 0.008, HH - 0.006, HD + 0.012], [HW + 0.008, HH - 0.006, -HD - 0.012], [-HW - 0.008, HH - 0.006, -HD - 0.012]);
@@ -357,7 +371,7 @@ function drawTree(x, z) {
 
 function drawHouse(x, z) {
   const y = heightOf(TOP), yaw = HOUSE_YAW + 0, c = Math.cos(yaw), s = Math.sin(yaw);
-  const pts = house.v.map(([vx, vy, vz]) => proj(x + vx * c + vz * s, y + vy, z - vx * s + vz * c));
+  const pts = house.v.map(([vx, vy, vz]) => { vx *= HS; vy *= HS; vz *= HS; return proj(x + vx * c + vz * s, y + vy, z - vx * s + vz * c); });
   const faces = [];
   const ta = yaw, cc = Math.cos(ta), ss = Math.sin(ta);
   for (const f of house.f) {
@@ -570,13 +584,13 @@ function render() {
 function drawCats() {
   // side by side, looking out over the valley
   const [x, z] = catsAt;
-  const ox = 0.038, a = rot;
+  const ox = 0.05, a = rot;
   // keep the pair side by side on screen as the globe turns
   const dx = Math.cos(-a) * ox, dz = -Math.sin(-a) * ox;
   const first = [x - dx, z - dz], second = [x + dx, z + dz];
   const d1 = depthOf(first[0], 0, first[1]), d2 = depthOf(second[0], 0, second[1]);
   const order = d1 < d2 ? [[cats[0], first], [cats[1], second]] : [[cats[1], second], [cats[0], first]];
-  for (const [cat, p] of order) drawCat(cat, p[0], p[1], cat === cats[1] ? 0.1 : 0.092, false);
+  for (const [cat, p] of order) drawCat(cat, p[0], p[1], cat === cats[1] ? 0.135 : 0.125, false);
 }
 
 /* ---------------------------------------------------------------- physics */
@@ -637,7 +651,7 @@ function step(dt) {
   if (smokeClock <= 0 && !reduce) {
     smokeClock = 0.32;
     const c = Math.cos(HOUSE_YAW), s = Math.sin(HOUSE_YAW), [hx, hz] = houseAt;
-    smoke.push({ x: hx + chimneyTop[0] * c + chimneyTop[2] * s, y: heightOf(TOP) + chimneyTop[1], z: hz - chimneyTop[0] * s + chimneyTop[2] * c, age: 0, life: 3.2 + R(), dx: (R() - 0.5) * 0.02 });
+    smoke.push({ x: hx + (chimneyTop[0] * c + chimneyTop[2] * s) * HS, y: heightOf(TOP) + chimneyTop[1] * HS, z: hz + (-chimneyTop[0] * s + chimneyTop[2] * c) * HS, age: 0, life: 3.2 + R(), dx: (R() - 0.5) * 0.02 });
   }
   for (let i = smoke.length - 1; i >= 0; i--) {
     const p = smoke[i];
@@ -724,7 +738,7 @@ function onMotion(e) {
 }
 const motionBtn = $('#motionBtn'), hint = $('#hint');
 const coarse = matchMedia('(pointer: coarse)').matches;
-if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+if (coarse && typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
   motionBtn.hidden = false;
   motionBtn.addEventListener('click', () => {
     DeviceMotionEvent.requestPermission().then(state => {
